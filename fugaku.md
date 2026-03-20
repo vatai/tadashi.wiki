@@ -6,7 +6,7 @@
 
 `PREFIX` is the target directory where miniconda will be installed.
 
-```
+```sh
 curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
 bash Miniconda3-latest-Linux-aarch64.sh -b -u -p $PREFIX
 ```
@@ -26,7 +26,7 @@ installed).
 
 ### Activate a conda the environment
 
-```
+```sh
 conda activate ./.venv # must start with `./`
 ```
 
@@ -58,13 +58,13 @@ build_ext -i` in the repo root (for this to work, you need to run `pip install
 
 ### Installing
 
-```
+```sh
 env MPICC=mpifcc pip install mpi4py --no-cache-dir --no-binary mpi4py
 ```
 
 ### Running
 
-```
+```sh
 conda activate ./.venv
 export LD_PRELOAD=/usr/lib/FJSVtcs/ple/lib64/libpmix.so
 mpirun -n 1 python mpi_mini.py
@@ -72,7 +72,7 @@ mpirun -n 1 python mpi_mini.py
 
 where `mpi_mini.py` is
 
-```
+```python
 #!/bin/env python
 
 from mpi4py.futures import MPIPoolExecutor, as_completed
@@ -93,7 +93,7 @@ if __name__ == "__main__":
 
 ### Sourcing (activating)
 
-```
+```sh
 source /home/apps/oss/llvm-v19.1.4/init.sh
 ```
 
