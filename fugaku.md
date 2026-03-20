@@ -121,9 +121,9 @@ cat fsub_mpi_mini.sh
 # #PJM --llio localtmp-size=40Gi
 #PJM -j -S
 
-MINICONDA_PREFIX=/home/u10039/vatai/opt/miniconda
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
+MINICONDA_PREFIX=/home/u10039/vatai/opt/miniconda
 __conda_setup="$('$MINICONDA_PREFIX/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
