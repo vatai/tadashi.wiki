@@ -17,6 +17,10 @@ conda activate $TADASHI_REPO/.venv
 
 ### Installing
 
+```
+env MPICC=mpifcc pip install mpi4py --no-cache-dir --no-binary mpi4py
+```
+
 ### Running
 
 ```
