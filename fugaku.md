@@ -4,10 +4,15 @@
 
 ### Installing
 
+`PREFIX` is the target directory where miniconda will be installed.
+
 ```
 curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
 bash Miniconda3-latest-Linux-aarch64.sh -b -u -p $PREFIX
 ```
+
+The installer will mess with your `.bashrc` and you'll probably have to add that
+to submission scripts too.
 
 ### Create a conda the environment
 
@@ -32,7 +37,8 @@ MUST start with `./`.
 
 ### Building `third_party`
 
-Just submit `third_party/fsub_install.sh`. This will build PET and ISL and install them to `third_party/opt`. This probably needs to be only once.
+Just submit `third_party/fsub_install.sh`. This will build PET and ISL and
+install them to `third_party/opt`. This probably needs to be only once.
 
 ### Building and installing tadashi
 
