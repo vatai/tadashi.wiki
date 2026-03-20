@@ -9,9 +9,24 @@ curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
 bash Miniconda3-latest-Linux-aarch64.sh -b -u -p $PREFIX
 ```
 
+### Create a conda the environment
+
 ```
-conda activate $TADASHI_REPO/.venv
+conda create -p .venv
 ```
+
+The `-p` stands for `--prefix`, i.e. this create the directory `.venv` (in
+contrast to `-n`, `--name`, which creates the environment where miniconda was
+installed).
+
+### Activate a conda the environment
+
+```
+conda activate ./.venv # must start with `./`
+```
+
+If `.venv` was created with `-p` (i.e., `--prefix`), then the environment name
+MUST start with `./`.
 
 ## MPI4Py
 
