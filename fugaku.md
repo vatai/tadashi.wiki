@@ -106,3 +106,38 @@ shell launches by checking `echo $SHLVL` (`1` means your in the top shell, `2`
 means your in a nested shell).
 
 Alternatively, you could launch stuff a bash script which starts by sourcing LLVM.
+
+## Example submission script
+
+```sh
+cat fsub_mpi_mini.sh
+#!/bin/bash
+#PJM -g ra000012
+#PJM -x PJM_LLIO_GFSCACHE=/vol0004
+#PJM -N mpi_mini
+#PJM -L rscgrp=small
+#PJM -L elapse=00:01:00
+#PJM -L node=4
+# #PJM --llio localtmp-size=40Gi
+#PJM -j -S
+
+MINICONDA_PREFIX=/home/u10039/vatai/opt/miniconda
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('$MINICONDA_PREFIX/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "$MINICONDA_PREFIX/etc/profile.d/conda.sh" ]; then
+        . "$MINICONDA_PREFIX/etc/profile.d/conda.sh"
+    else
+        export PATH="$MINICONDA_PREFIX/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+conda activate ./.venv
+export LD_PRELOAD=/usr/lib/FJSVtcs/ple/lib64/libpmix.so
+source /home/apps/oss/llvm-v19.1.4/init.sh
+mpirun -n 1 mpi_mini.py
+```
