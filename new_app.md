@@ -26,10 +26,12 @@ You should override the following method of the `App` base clase:
   that we need to pass the source filename somehow, so a possible implementation
   would be returning `["make", "-j", f"SOURCE={self.source}"]` (see the next
   [Section](## Modifying the Makefile)).
-- `run_cmd()`: This is self evident.
-- `extract_runtime()`: This is also self evident. Note: the `proc` parameter is
-  a `CompletedProcess` object, from which you want to obtain either
-  `proc.stdout.decode()` or `proc.stderr.decode()`
+- `run_cmd()`: The command which will be called to run the app/benchmark, e.g.,
+  `["./binary", *self.run_args]`.
+- `extract_runtime()`: A function that parses the `proc.stdout.decode()` or
+  `proc.stderr.decode()` of the `CompletedProcess` object returned by running
+  `run_cmd()` from which you want to obtain the runtime (or equivalent) as a
+  `float`.
 
 ## Modifying the Makefile
 
