@@ -32,3 +32,28 @@ You should override the following method of the `App` base clase:
   `proc.stdout.decode()` or `proc.stderr.decode()`
 
 ## Modifying the Makefile
+
+Let's assume the target file you want to transform with Tadashi is
+`foo.c`. Hopefully, there is an rule with an explicit list of source files
+listed in the Makefile as dependencies for the final binary, and `foo.c` is
+among them, which should look something like this:
+
+```
+binary: foo.c bar.c
+```
+
+Basically we need to make the Makefile take 2 arguments: an "input" source
+filename, and an "output" binary filename. So we should modify the above
+Makefile as follows
+
+```
+SOURCE=foo.c
+EXEC=binary
+
+$(EXEC): $(SOURCE) bar.c
+```
+
+This doesn't change the Makefile's default behaviour but you can change the
+valuse of these variables by calling `make SOURCE=foo-tr.c EXEC=binary-tr`.
+This needs to be considered in the `run_cmd()` method where we need to pass the
+appropriate variables here (e.g., `f"make SOURCE={self.source}"`).
