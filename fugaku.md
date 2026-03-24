@@ -77,10 +77,11 @@ where `mpi_mini.py` is
 
 from mpi4py.futures import MPIPoolExecutor, as_completed
 import socket
+import os
 
 def main():
     print(socket.gethostname())
-    with MPIPoolExecutor(max_workers=3) as executor:
+    with MPIPoolExecutor(max_workers=os.environ["PJM_NODE"]) as executor:
         futures = [executor.submit(socket.gethostname) for i in range(3)]
     for f in as_completed(futures):
         print(f"{f=} {f.result(5)=}")
