@@ -81,7 +81,8 @@ import os
 
 def main():
     print(socket.gethostname())
-    with MPIPoolExecutor(max_workers=os.environ["PJM_NODE"]) as executor:
+    max_workers = int(os.environ["PJM_NODE"]) - 1
+    with MPIPoolExecutor(max_workers=max_workers) as executor:
         futures = [executor.submit(socket.gethostname) for i in range(3)]
     for f in as_completed(futures):
         print(f"{f=} {f.result(5)=}")
